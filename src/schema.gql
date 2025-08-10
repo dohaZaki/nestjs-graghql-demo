@@ -1,0 +1,38 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type UserSettings {
+  userId: ID!
+  receiveNotifications: Boolean!
+  receiveEmails: Boolean!
+}
+
+type User {
+  id: ID!
+  username: String!
+  email: String!
+  settings: UserSettings
+}
+
+type Query {
+  getUser: User!
+  getUserByID(id: Int!): User
+  getUsers: [User!]!
+}
+
+type Mutation {
+  createUser(createUserData: createUserInput!): User!
+  createUserSettings(createUserSettingsData: createUserSettingsInput!): UserSettings!
+}
+
+input createUserInput {
+  username: String!
+  email: String!
+}
+
+input createUserSettingsInput {
+  userId: ID!
+  receiveNotifications: Boolean = false
+  receiveEmails: Boolean = false
+}
